@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Origen — Profesional Card · Boceto 1 (Fiel al ejemplo)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+    <style>
+        /* ─── DESIGN SYSTEM TOKENS (Embebido de styles.css) ─── */
+        :root {
+            --color-dark-green: #15240B;
+            --color-mid-green: #4B6828;
+            --color-lime: #C4D649;
+            --color-light-grey: #EFEFEF;
+
+            --color-dark-teal: #0F252C;
+            --color-mid-teal: #3A6970;
+            --color-light-teal: #82C2C7;
+
+            --bg-primary: var(--color-light-grey);
+            --bg-card: #FFFFFF;
+            --text-primary: var(--color-dark-green);
+        }
+
+        /* ─── PAGE SHELL ─── */
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--color-dark-green);
+        }
+
+        .page {
+            font-family: 'Satoshi', 'Space Grotesk', sans-serif;
+            background: var(--color-dark-green);
+            padding: 2rem 1.25rem 3rem;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .variant-header {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.58rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(239, 239, 239, 0.3);
+            margin-bottom: 0.6rem;
+            padding-top: 2.5rem;
+        }
+
+        .variant-header:first-of-type {
+            padding-top: 0;
+        }
+
+        .divider {
+            border: none;
+            border-top: 0.5px solid rgba(239, 239, 239, 0.07);
+            margin: 2.5rem 0 0;
+        }
+
+        /* ─── SHARED ATOMS ─── */
+        :root {
+            --card-bg: #1A2E12;
+            --border-lime: rgba(196, 214, 73, 0.2);
+            --border-lime-hover: rgba(196, 214, 73, 0.5);
+            --text-muted: rgba(239, 239, 239, 0.5);
+            --text-dim: rgba(239, 239, 239, 0.3);
+        }
+
+        .prof-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #EFEFEF;
+            letter-spacing: -0.01em;
+        }
+
+        .prof-mp {
+            font-family: 'Space Mono', monospace;
+            color: var(--color-light-teal);
+        }
+
+        .prof-role {
+            color: var(--color-mid-green);
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .prof-bio {
+            color: #EFEFEF;
+            line-height: 1.6;
+        }
+
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .tag {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 3px 9px;
+            border-radius: 50px;
+            background: var(--color-mid-green);
+            border: 0.5px solid var(--color-dark-green);
+            color: var(--color-dark-green);
+            white-space: nowrap;
+        }
+
+        .tag-teal {
+            background: var(--color-mid-teal);
+            border: 0.5px solid var(--color-dark-teal);
+            color: var(--color-dark-teal);
+        }
+
+        .btn-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-lime);
+            color: var(--color-dark-green);
+            border: none;
+            border-radius: 50px;
+            padding: 0.65rem 1.75rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            cursor: pointer;
+            transition: background 0.18s, transform 0.12s;
+            white-space: nowrap;
+        }
+
+        .btn-card:hover {
+            background: #d4e859;
+            transform: scale(1.02);
+        }
+
+        .btn-card:active {
+            transform: scale(0.98);
+        }
+
+        .read-more {
+            display: inline;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-lime);
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            padding: 0;
+            margin-left: 0.4em;
+        }
+
+        .read-more::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--color-lime);
+            transition: width 0.3s ease;
+        }
+
+        .read-more:hover::after {
+            width: 100%;
+        }
+
+        .read-more:hover {
+            color: #d4e859;
+        }
+
+        .consulta-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-dim);
+        }
+
+        /* ═══════════════════════════════════════
+           B1 — Horizontal split con línea accent
+        ═══════════════════════════════════════ */
+        .card-b1 {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            background: var(--card-bg);
+            border: 0.5px solid var(--border-lime);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.25s, transform 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card-b1:hover {
+            border-color: var(--border-lime-hover);
+            transform: translateY(-3px);
+        }
+
+        .card-b1__accent {
+            position: absolute;
+            top: 0;
+            left: 220px;
+            width: 2px;
+            height: 100%;
+            background: var(--color-lime);
+            opacity: 0.35;
+        }
+
+        .card-b1__photo {
+            position: relative;
+            overflow: hidden;
+            align-self: stretch;
+        }
+
+        .card-b1__photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 10%;
+            filter: grayscale(35%) contrast(1.08);
+            display: block;
+            transition: filter 0.3s, transform 0.3s;
+            transform: scale(1.15);
+        }
+
+        .card-b1:hover .card-b1__photo img {
+            filter: grayscale(15%) contrast(1.1);
+            transform: scale(1.18);
+        }
+
+        .card-b1__photo-fade {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 50%;
+            background: linear-gradient(to right, transparent 0%, var(--card-bg) 100%);
+        }
+
+        .card-b1__body {
+            padding: 1.6rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .card-b1 .prof-name {
+            font-size: 1.75rem;
+            margin: 0;
+        }
+
+        .card-b1 .prof-mp {
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .card-b1 .prof-role {
+            font-size: 0.78rem;
+        }
+
+        .card-b1 .prof-bio {
+            font-size: 0.78rem;
+        }
+
+        .card-b1__footer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 0.5rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 560px) {
+            .card-b1 {
+                grid-template-columns: 1fr;
+            }
+
+            .card-b1__accent {
+                display: none;
+            }
+
+            .card-b1__photo {
+                aspect-ratio: 4 / 5;
+            }
+
+            .card-b1__body {
+                padding: 1.25rem;
+            }
+        }
+
+        /* ─── DAY THEME OVERRIDES ─── */
+        .page-day {
+            background: var(--color-light-grey) !important;
+            color: var(--color-dark-green) !important;
+            min-height: auto;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .page-day .variant-header {
+            color: rgba(21, 36, 11, 0.5);
+            padding-top: 2rem;
+        }
+
+        .page-day .card-b1 {
+            --card-bg: #FFFFFF;
+            --border-lime: rgba(75, 104, 40, 0.1);
+            --border-lime-hover: rgba(75, 104, 40, 0.2);
+            --text-muted: rgba(21, 36, 11, 0.6);
+            --text-dim: rgba(21, 36, 11, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(75, 104, 40, 0.08);
+        }
+
+        .page-day .card-b1:hover {
+            border-color: rgba(75, 104, 40, 0.2);
+        }
+
+        .page-day .prof-name {
+            color: var(--color-mid-green);
+        }
+
+        .page-day .prof-mp {
+            color: var(--color-mid-teal);
+        }
+
+        .page-day .prof-role {
+            color: var(--color-mid-green);
+        }
+
+        .page-day .prof-bio {
+            color: var(--color-dark-green);
+        }
+
+        .page-day .read-more {
+            color: var(--color-mid-green);
+        }
+
+        .page-day .read-more::after {
+            background: var(--color-mid-green);
+        }
+
+
+        .page-day .card-b1__accent {
+            background: var(--color-mid-green);
+            opacity: 0.12;
+            left: 220px;
+        }
+
+        .page-day .btn-card {
+            background: var(--color-lime);
+            color: var(--color-dark-green);
+        }
+
+        .page-day .btn-card:hover {
+            background: #d4e859;
+        }
+
+        .page-day .card-b1__photo img {
+            filter: grayscale(10%) contrast(1.02) brightness(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- ─── BOCETO B1 — Horizontal split con línea accent ─── -->
+        <div class="variant-header">Boceto 1A — Horizontal split con línea accent (fiel al ejemplo)</div>
+        <div class="card-b1">
+            <div class="card-b1__photo">
+                <img src="./Fotos y recursos para branding/DSC00039editada copia.png" alt="Dra. Florencia Ferrari">
+            </div>
+            <div class="card-b1__accent"></div>
+            <div class="card-b1__body">
+                <div>
+                    <h2 class="prof-name">Dra. Florencia Ferrari</h2>
+                    <h4 class="prof-mp" style="margin-top:3px;">MP 64.617</h4>
+                </div>
+                <div class="prof-role" style="font-size:0.78rem;">Médica Endocannabinóloga · Espacio Cannabis
+                    Terapéutico del HIGA San José</div>
+                <div class="prof-bio" style="font-size:0.78rem;">La Dra. Ferrari es especialista en terapias con
+                    Cannabis y referente del Espacio de Cannabis Terapéutico del HIGA San José de Pergamino, donde
+                    coordina el consultorio de cannabis medicinal, en funcionamiento desde el año 2023, atendiendo a
+                    personas de todas las edades... <span class="read-more">Seguir leyendo →</span></div>
+                <div class="tags-row">
+                    <span class="tag">Diplomatura en Cannabis Medicinal</span>
+                    <span class="tag">Profesional REPROCANN</span>
+                    <span class="tag-teal tag">Psiquiatría Infanto-Juvenil</span>
+                    <span class="tag-teal tag">Telemedicina</span>
+                </div>
+                <div class="card-b1__footer">
+                    <button class="btn-card">Solicitar turno</button>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <!-- ─── VERSIÓN DE DÍA ─── -->
+    <div class="page page-day">
+
+        <div class="variant-header">Boceto 1A — Versión de Día</div>
+        <div class="card-b1">
+            <div class="card-b1__photo">
+                <img src="./Fotos y recursos para branding/DSC00039editada copia.png" alt="Dra. Florencia Ferrari">
+            </div>
+            <div class="card-b1__accent"></div>
+            <div class="card-b1__body">
+                <div>
+                    <h2 class="prof-name">Dra. Florencia Ferrari</h2>
+                    <h4 class="prof-mp" style="margin-top:3px;">MP 64.617</h4>
+                </div>
+                <div class="prof-role" style="font-size:0.78rem;">Médica Endocannabinóloga · Espacio Cannabis
+                    Terapéutico del HIGA San José</div>
+                <div class="prof-bio" style="font-size:0.78rem;">La Dra. Ferrari es especialista en terapias con
+                    Cannabis y referente del Espacio de Cannabis Terapéutico del HIGA San José de Pergamino, donde
+                    coordina el consultorio de cannabis medicinal, en funcionamiento desde el año 2023, atendiendo a
+                    personas de todas las edades... <span class="read-more">Seguir leyendo →</span></div>
+                <div class="tags-row">
+                    <span class="tag">Diplomatura en Cannabis Medicinal</span>
+                    <span class="tag">Profesional REPROCANN</span>
+                    <span class="tag-teal tag">Psiquiatría Infanto-Juvenil</span>
+                    <span class="tag-teal tag">Telemedicina</span>
+                </div>
+                <div class="card-b1__footer">
+                    <button class="btn-card">Solicitar turno</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>
